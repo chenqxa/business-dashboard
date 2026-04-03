@@ -1,0 +1,10 @@
+[project]
+requires = ["nodejs-24"]
+
+[dev]
+build = ["cd", "frontend", "&&", "pnpm", "install", "&&", "cd", "../backend", "&&", "pnpm", "install"]
+run = ["sh", "-c", "cd backend && node server.js & cd frontend && pnpm dev --port 5000 --host"]
+
+[deploy]
+build = ["cd", "frontend", "&&", "pnpm", "install", "&&", "pnpm", "run", "build", "&&", "cd", "../backend", "&&", "pnpm", "install"]
+run = ["sh", "-c", "cd backend && node server.js"]
